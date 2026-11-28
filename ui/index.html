@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>clip2load</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="flex h-screen flex-col overflow-hidden text-sm">
+
+<svg xmlns="http://www.w3.org/2000/svg" class="hidden">
+  <defs>
+    <g id="i-folder"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></g>
+    <g id="i-refresh"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></g>
+    <g id="i-search"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></g>
+    <g id="i-check"><path d="M20 6 9 17l-5-5"/></g>
+    <g id="i-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></g>
+    <g id="i-archive"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></g>
+    <g id="i-activity"><path d="M3 12h4l3-9 4 18 3-9h4"/></g>
+    <g id="i-help"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></g>
+    <g id="i-play"><path d="M6 3v18l14-9Z"/></g>
+    <g id="i-undo"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></g>
+    <g id="i-eye"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></g>
+    <g id="i-sliders"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></g>
+    <g id="i-chevron"><path d="m6 9 6 6 6-6"/></g>
+    <g id="i-upload"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></g>
+    <g id="i-download"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></g>
+    <g id="i-alert"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></g>
+    <g id="i-map"><path d="M14.1 5.55a2 2 0 0 0 1.79 0l3.66-1.83A1 1 0 0 1 21 4.62v12.76a1 1 0 0 1-.55.9l-4.56 2.27a2 2 0 0 1-1.79 0l-4.2-2.1a2 2 0 0 0-1.8 0l-3.65 1.83A1 1 0 0 1 3 19.38V6.62a1 1 0 0 1 .55-.9l4.56-2.27a2 2 0 0 1 1.79 0z"/><path d="M15 5.76v15"/><path d="M9 3.24v15"/></g>
+    <g id="i-arrow-left"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></g>
+    <g id="i-shield"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></g>
+    <g id="i-plus"><path d="M5 12h14"/><path d="M12 5v14"/></g>
+    <g id="i-trash"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></g>
+    <g id="i-film"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18M3 7.5h4M3 12h18M3 16.5h4M17 3v18M17 7.5h4M17 16.5h4"/></g>
+  </defs>
+</svg>
+
+<!-- Header -->
+<header class="flex h-14 shrink-0 items-center gap-3 border-b border-neutral-800/80 px-5">
+  <div class="flex size-7 items-center justify-center rounded-lg bg-white text-black">
+    <svg viewBox="0 0 24 24" class="ml-0.5 size-3.5" fill="currentColor"><use href="#i-play"/></svg>
+  </div>
+  <div class="flex items-baseline gap-2">
+    <span class="text-[15px] font-semibold tracking-tight">clip2load</span>
+    <span id="version" class="text-xs text-neutral-500"></span>
+  </div>
+  <span class="hidden text-xs text-neutral-500 lg:inline">Makes FiveM clips open in GTA V story mode · original by <button data-link="frostcloud" class="cursor-pointer text-neutral-300 underline decoration-neutral-600 underline-offset-2 hover:text-white">Frostcloud</button></span>
+  <div class="ml-auto flex items-center gap-1">
+    <button class="btn-ghost" data-open="dlgHelp"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-help"/></svg>How it works</button>
+    <button class="btn-ghost" id="btnBackups"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-archive"/></svg>Backups</button>
+    <button class="btn-ghost relative" id="btnLog"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-activity"/></svg>Activity<span id="logDot" class="absolute top-1.5 right-1.5 hidden size-1.5 rounded-full bg-white"></span></button>
+  </div>
+</header>
+
+<!-- First-run intro -->
+<div id="intro" class="hidden shrink-0 border-b border-neutral-800/80 bg-neutral-900/40 px-5 py-3">
+  <div class="flex items-center gap-6">
+    <p class="max-w-md text-[13px] leading-snug text-neutral-300">
+      Clips recorded on a FiveM server don't open in story mode because they point to custom server maps.
+      clip2load removes those references, so the clip loads.
+    </p>
+    <ol class="flex flex-1 items-center gap-4 text-[13px] text-neutral-300">
+      <li class="flex items-center gap-2"><span class="step">1</span>Pick clips</li>
+      <li class="h-px w-6 bg-neutral-700"></li>
+      <li class="flex items-center gap-2"><span class="step">2</span>Choose what to remove</li>
+      <li class="h-px w-6 bg-neutral-700"></li>
+      <li class="flex items-center gap-2"><span class="step">3</span>Fix</li>
+    </ol>
+    <span class="flex items-center gap-1.5 text-xs text-neutral-500"><svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-shield"/></svg>Original clips are backed up</span>
+    <button id="introClose" class="btn-ghost px-1.5" title="Hide"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-x"/></svg></button>
+  </div>
+</div>
+
+<main class="grid min-h-0 flex-1 grid-cols-[minmax(340px,410px)_1fr] gap-4 p-4">
+
+  <!-- STEP 1: clips -->
+  <section class="card flex min-h-0 flex-col">
+    <div class="flex items-start gap-3 px-4 pt-4">
+      <span id="step1" class="step">1</span>
+      <div class="min-w-0">
+        <h2 class="text-[15px] font-semibold">Pick your clips</h2>
+        <p class="text-xs text-neutral-500">Tick the clips that won't load in story mode.</p>
+      </div>
+    </div>
+
+    <div class="mx-4 mt-3 flex items-center gap-2 rounded-lg border border-neutral-800 bg-neutral-950 py-1 pr-1 pl-2.5">
+      <svg viewBox="0 0 24 24" class="size-4 shrink-0 text-neutral-500" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><use href="#i-folder"/></svg>
+      <div class="min-w-0 flex-1">
+        <div id="dirLabel" class="text-[11px] text-neutral-500">Clips folder</div>
+        <div id="dirPath" class="truncate font-mono text-xs text-neutral-300" dir="rtl"></div>
+      </div>
+      <button id="btnRefresh" class="btn-ghost px-2" title="Reload the list"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-refresh"/></svg></button>
+      <button id="btnFolder" class="btn">Change…</button>
+    </div>
+
+    <div class="mx-4 mt-3 flex items-center gap-2">
+      <div class="relative flex-1">
+        <svg viewBox="0 0 24 24" class="pointer-events-none absolute top-2 left-2.5 size-4 text-neutral-600" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-search"/></svg>
+        <input id="clipFilter" class="input pl-8" placeholder="Search clips" spellcheck="false">
+      </div>
+      <button id="btnSelAll" class="btn">Select all</button>
+      <button id="btnSelNone" class="btn">Clear</button>
+    </div>
+    <div id="clipCount" class="mx-4 mt-2 text-xs text-neutral-500"></div>
+
+    <div id="clipList" class="mt-1.5 min-h-0 flex-1 overflow-y-auto px-2 pb-2"></div>
+
+    <div class="flex items-center gap-2 border-t border-neutral-800/80 px-4 py-2.5 text-xs text-neutral-500">
+      <span class="truncate">Drop <span class="kbd">.clip</span> files or a folder here · <span class="kbd">Shift</span>+click selects a range</span>
+    </div>
+  </section>
+
+  <div class="flex min-h-0 flex-col gap-4">
+
+    <!-- STEP 2: what to remove -->
+    <section class="card flex min-h-0 flex-1 flex-col">
+      <div class="flex items-start gap-3 px-4 pt-4">
+        <span id="step2" class="step">2</span>
+        <div class="min-w-0 flex-1">
+          <h2 class="text-[15px] font-semibold">Choose what to remove</h2>
+          <p class="text-xs text-neutral-500">Server maps found inside the selected clips. Tick everything you want removed; usually that's all of them.</p>
+        </div>
+      </div>
+
+      <div id="resEmpty" class="flex min-h-0 flex-1 flex-col items-center justify-center gap-3 px-8 text-center"></div>
+
+      <div id="resMain" class="hidden min-h-0 flex-1 flex-col">
+        <div class="mx-4 mt-3 flex items-center gap-2">
+          <div class="relative w-56">
+            <svg viewBox="0 0 24 24" class="pointer-events-none absolute top-2 left-2.5 size-4 text-neutral-600" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-search"/></svg>
+            <input id="resFilter" class="input pl-8" placeholder="Search resources" spellcheck="false">
+          </div>
+          <button id="btnResAll" class="btn"><svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg><span id="btnResAllLabel">Tick all</span></button>
+          <button id="btnResNone" class="btn">Untick all</button>
+          <label class="ml-auto flex cursor-pointer items-center gap-2 text-xs text-neutral-400" title="Props, vehicles, textures and scripts streamed by the server. Removing them is usually not needed to make a clip load.">
+            <input type="checkbox" id="showOther"> Also show non-map files <span id="otherCount" class="text-neutral-600"></span>
+          </label>
+        </div>
+        <div class="mx-4 mt-2 grid grid-cols-[28px_1fr_90px_80px_70px] items-center border-b border-neutral-800 px-2 pb-1.5 text-[11px] font-medium tracking-wide text-neutral-500 uppercase">
+          <span></span><span>Resource</span><span>Type</span><span class="text-right">In clips</span><span class="text-right">Files</span>
+        </div>
+        <div id="resList" class="mx-4 min-h-0 flex-1 overflow-y-auto"></div>
+      </div>
+
+      <details id="rulesBox" class="group border-t border-neutral-800/80">
+        <summary class="flex cursor-pointer list-none items-center gap-2 px-4 py-2.5 text-[13px] text-neutral-300 hover:text-white">
+          <svg viewBox="0 0 24 24" class="size-4 -rotate-90 text-neutral-500 transition-transform group-open:rotate-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-chevron"/></svg>
+          Your removal list
+          <span id="ruleCount" class="pill border-neutral-700 text-neutral-300">0</span>
+          <span class="text-xs text-neutral-500">Saved for next time. Add names by hand, or with <span class="kbd">*</span> wildcards.</span>
+        </summary>
+        <div class="px-4 pb-3">
+          <form id="ruleForm" class="flex items-center gap-2">
+            <input id="ruleInput" class="input font-mono" placeholder="resource name, e.g. mymap_interior or mymap_*" spellcheck="false" autocomplete="off">
+            <button class="btn" type="submit"><svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><use href="#i-plus"/></svg>Add</button>
+            <button class="btn" type="button" id="btnImport" title="Import a list (.dat, .json or .txt)"><svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-download"/></svg>Import</button>
+            <button class="btn" type="button" id="btnExport" title="Save the list to a file"><svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-upload"/></svg>Export</button>
+            <button class="btn" type="button" id="btnClear" title="Remove every rule"><svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-trash"/></svg></button>
+          </form>
+          <p id="ruleError" class="mt-1.5 hidden text-xs text-red-400"></p>
+          <div id="ruleChips" class="mt-2.5 flex max-h-28 flex-wrap gap-1.5 overflow-y-auto"></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- STEP 3: fix -->
+    <section class="card shrink-0 p-4">
+      <div class="flex items-start gap-3">
+        <span id="step3" class="step">3</span>
+        <div class="min-w-0 flex-1">
+          <h2 class="text-[15px] font-semibold">Fix the clips</h2>
+          <p id="actionSummary" class="mt-0.5 text-xs text-neutral-400"></p>
+          <p id="actionWarn" class="mt-1.5 hidden items-center gap-1.5 text-xs text-neutral-300"></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <details id="advanced" class="relative">
+            <summary class="btn list-none" title="Advanced options"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-sliders"/></svg></summary>
+            <div class="absolute right-0 bottom-10 z-20 w-80 rounded-xl border border-neutral-800 bg-neutral-950 p-4 shadow-2xl">
+              <div class="text-[13px] font-semibold">Advanced options</div>
+              <p class="mt-0.5 text-xs text-neutral-500">The defaults work for nearly everyone.</p>
+              <label class="mt-3 flex cursor-pointer items-start gap-2.5">
+                <input type="checkbox" id="optCase" class="mt-0.5">
+                <span><span class="text-[13px]">Ignore upper/lower case</span><br><span class="text-xs text-neutral-500">Match <span class="font-mono">MyMap</span> and <span class="font-mono">mymap</span> alike.</span></span>
+              </label>
+              <label class="mt-3 flex cursor-pointer items-start gap-2.5">
+                <input type="checkbox" id="optText" class="mt-0.5">
+                <span><span class="text-[13px]">Overwrite with text instead of blanks</span><br><span class="text-xs text-neutral-500">Fills removed names with repeating text. The default writes zero bytes, which is what 1.0 did.</span></span>
+              </label>
+              <input id="optReplacement" class="input mt-2 font-mono" maxlength="64" spellcheck="false">
+            </div>
+          </details>
+          <button id="btnPreview" class="btn h-10 px-4" title="Show what would change without touching any file"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2"><use href="#i-eye"/></svg>Preview</button>
+          <button id="btnFix" class="btn-primary"><svg viewBox="0 0 24 24" class="size-3.5" fill="currentColor"><use href="#i-play"/></svg><span id="btnFixLabel">Fix clips</span></button>
+        </div>
+      </div>
+      <div id="progress" class="mt-3 hidden">
+        <div class="flex justify-between text-xs text-neutral-400"><span id="progressLabel"></span><span id="progressCount"></span></div>
+        <div class="mt-1.5 h-1 overflow-hidden rounded-full bg-neutral-800"><div id="progressBar" class="h-full w-0 rounded-full bg-white transition-[width] duration-150"></div></div>
+      </div>
+      <div id="result" class="mt-3 hidden"></div>
+    </section>
+  </div>
+</main>
+
+<!-- drag & drop overlay -->
+<div id="dropOverlay" class="pointer-events-none fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-6">
+  <div class="flex h-full w-full flex-col items-center justify-center gap-3 rounded-3xl border-2 border-dashed border-neutral-500">
+    <svg viewBox="0 0 24 24" class="size-10 text-white" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><use href="#i-film"/></svg>
+    <div class="text-lg font-semibold">Drop clips here</div>
+    <div class="text-sm text-neutral-400">.clip files are added to the list. A folder becomes the clips folder.</div>
+  </div>
+</div>
+
+<!-- How it works -->
+<dialog id="dlgHelp" class="modal">
+  <div class="p-6">
+    <div class="flex items-center justify-between">
+      <h3 class="text-lg font-semibold">How it works</h3>
+      <button class="btn-ghost px-1.5" data-close><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-x"/></svg></button>
+    </div>
+    <p class="mt-2 text-[13px] leading-relaxed text-neutral-400">
+      When you record in the Rockstar Editor on a FiveM server, the clip remembers every custom map the server streamed,
+      such as interiors, MLOs and map edits. Story mode doesn't have those files, so GTA V refuses to open the clip.
+      clip2load blanks out those references. The clip then opens without the custom map pieces.
+    </p>
+    <ol class="mt-5 space-y-4">
+      <li class="flex gap-3"><span class="step">1</span><div><div class="font-medium">Pick your clips</div><div class="text-[13px] text-neutral-400">Clips are read from GTA V's clips folder. Each clip you tick is checked, and the number of server maps it uses is shown next to it.</div></div></li>
+      <li class="flex gap-3"><span class="step">2</span><div><div class="font-medium">Choose what to remove</div><div class="text-[13px] text-neutral-400">Tick the server maps to remove. Usually that's all of them. Your choices are saved as a list, so next time they're ticked already.</div></div></li>
+      <li class="flex gap-3"><span class="step">3</span><div><div class="font-medium">Fix</div><div class="text-[13px] text-neutral-400">Each changed clip is copied to <span class="text-neutral-200">Backups</span> first, then patched. Use <span class="text-neutral-200">Preview</span> to see what would change without writing anything, or <span class="text-neutral-200">Undo</span> to put the originals back.</div></div></li>
+    </ol>
+    <div class="mt-5 rounded-lg border border-neutral-800 bg-neutral-900/50 p-3 text-xs leading-relaxed text-neutral-400">
+      <span class="font-medium text-neutral-200">Still won't load?</span> Turn on <span class="text-neutral-200">Also show non-map files</span> and remove those too. Some servers stream custom props or vehicles the clip depends on.
+    </div>
+    <div class="mt-3 rounded-lg border border-neutral-800 p-3 text-xs leading-relaxed text-neutral-400">
+      <span class="font-medium text-neutral-200">❤ clip2load is a project by Frostcloud.</span>
+      This is an unofficial Rust rewrite of their app with a new UI, released under the GNU AGPL v3 like the original.
+      <div class="mt-2 flex gap-2">
+        <button class="btn" data-link="frostcloud">thefrostcloud.com</button>
+        <button class="btn" data-link="original">Original project on GitHub</button>
+      </div>
+    </div>
+    <div class="mt-5 flex justify-end"><button class="btn-primary h-9" data-close>Got it</button></div>
+  </div>
+</dialog>
+
+<!-- Backups drawer -->
+<dialog id="dlgBackups" class="drawer">
+  <div class="flex h-full flex-col">
+    <div class="flex items-center gap-2 border-b border-neutral-800 px-5 py-4">
+      <div>
+        <h3 class="text-base font-semibold">Backups</h3>
+        <p class="text-xs text-neutral-500">Original copies saved before each fix. Restore one to undo.</p>
+      </div>
+      <button class="btn ml-auto" id="btnOpenBackups"><svg viewBox="0 0 24 24" class="size-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><use href="#i-folder"/></svg>Open folder</button>
+      <button class="btn-ghost px-1.5" data-close><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-x"/></svg></button>
+    </div>
+    <div id="backupList" class="min-h-0 flex-1 space-y-3 overflow-y-auto p-5"></div>
+  </div>
+</dialog>
+
+<!-- Activity drawer -->
+<dialog id="dlgLog" class="drawer">
+  <div class="flex h-full flex-col">
+    <div class="flex items-center gap-2 border-b border-neutral-800 px-5 py-4">
+      <div>
+        <h3 class="text-base font-semibold">Activity</h3>
+        <p class="text-xs text-neutral-500">Everything that happened in this session.</p>
+      </div>
+      <button class="btn ml-auto" id="btnCopyLog">Copy</button>
+      <button class="btn" id="btnClearLog">Clear</button>
+      <button class="btn-ghost px-1.5" data-close><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-x"/></svg></button>
+    </div>
+    <div id="logList" class="min-h-0 flex-1 overflow-y-auto px-5 py-3 font-mono text-xs leading-6 select-text"></div>
+  </div>
+</dialog>
+
+<!-- Details -->
+<dialog id="dlgDetails" class="modal w-[640px]">
+  <div class="flex max-h-[80vh] flex-col">
+    <div class="flex items-center border-b border-neutral-800 px-6 py-4">
+      <h3 id="detailsTitle" class="text-base font-semibold">Details</h3>
+      <button class="btn-ghost ml-auto px-1.5" data-close><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><use href="#i-x"/></svg></button>
+    </div>
+    <div id="detailsBody" class="min-h-0 flex-1 overflow-y-auto px-6 py-4"></div>
+  </div>
+</dialog>
+
+<!-- Confirm -->
+<dialog id="dlgConfirm" class="modal w-[440px]">
+  <form method="dialog" class="p-6">
+    <h3 id="confirmTitle" class="text-base font-semibold"></h3>
+    <p id="confirmBody" class="mt-2 text-[13px] leading-relaxed text-neutral-400"></p>
+    <div class="mt-6 flex justify-end gap-2">
+      <button value="cancel" class="btn h-9 px-4">Cancel</button>
+      <button value="ok" id="confirmOk" class="btn-primary h-9" autofocus></button>
+    </div>
+  </form>
+</dialog>
+
+<!-- toast -->
+<div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 hidden -translate-x-1/2 rounded-lg border border-neutral-700 bg-neutral-900 px-4 py-2 text-[13px] shadow-2xl"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

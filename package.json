@@ -1,0 +1,12 @@
+{
+  "name": "clip2load-ui",
+  "private": true,
+  "scripts": {
+    "css": "tailwindcss -i styles/input.css -o ui/app.css --minify",
+    "build": "npm run css && cargo build --release"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
